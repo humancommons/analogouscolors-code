@@ -1,0 +1,25 @@
+name: mirror-backup (六仓镜像骨架 · 只建件候令·不激活)
+# C47 票③：骨架件。老板明令＝**不激活、不推平**，激活另候令。
+# 分钟账注（C30-前置 §①）：备份面属私仓 job（六仓 git bundle 全史→备份私仓），
+#   Free 私仓层 2000 分/月，六仓每周一轮 ≈52 分/月＝2.6% 预算内；
+#   **本件若挂 schedule 会在开源（公共）仓零分钟但逻辑不成立**＝真备份必须跑在私仓面＋带 secrets，
+#   故此处仅 workflow_dispatch 手动骨架，激活版应在备份私仓另建。
+on:
+  workflow_dispatch: {}   # 无 schedule＝永不自动跑（不激活闸面）
+
+permissions:
+  contents: read   # 骨架期零写零外发
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    if: github.repository == '21598588/analogouscolors-code' && false   # 双保险：显式 if false＝即便误触发也不跑
+    steps:
+      - name: skeleton note (no-op)
+        run: |
+          echo "mirror-backup skeleton — 激活清单（候令后）："
+          echo " 1. 本 job 迁至备份私仓（含 BACKUP_SSH/PAT 类 secrets，公开仓零凭据面）"
+          echo " 2. 六仓清单＝hskcard/color/dict/hsklist(+oss)/ashwag/软件 code 各仓（以总管盘查现势为准）"
+          echo " 3. 步骤＝git bundle create 全史 → push 备份私仓同名仓 → ls-remote 复核 ahead=0"
+          echo " 4. schedule 建议每周一轮（≈52 分/月注记在预算内）"
+          echo " 5. 告警收件位＝cron@analogouscolors.com（CF Routing 候接）"
