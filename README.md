@@ -1,6 +1,7 @@
 # analogouscolors.com — site code (public README draft v1)
 
-![official build](badges/official-build.svg) ![source available](badges/source-available.svg)
+[![official build](badges/official-build.svg)](#oss-announcement-trio-s8-制式)
+[![source available](badges/source-available.svg)](#what-this-is)
 
 > 状态：v1 转正（C32 · 01-01）。
 > 边界一句：**content & data live in a private repo** — 本仓＝站点代码与工具面；
