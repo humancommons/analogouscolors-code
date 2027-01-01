@@ -1,0 +1,39 @@
+{
+  "_schema": "C47 货架监控名册 · 全公开面 URL（零敏感）· 制式：linkcheck 用 curl -L 跟跳转（Gumroad /l/ 面 301→200 实测）",
+  "_verified": "2027-01-01 10:4x 北京钟 · SOCKS5 代理逐枚 live 探讫（itch 13 枚＝店页 href 直抓；GR 15 枚＝-L 全 200；店面子 2 枚 200）",
+  "_note": "wquxwg＝C24 账注 Unpublished 候裁但 live 200——如实保留在表，状态变化交告警面自见；gumroad profile 页 404 不入表",
+  "urls": [
+    { "id": "site-home",           "url": "https://analogouscolors.com/",                          "expect": 200, "enabled": true },
+    { "id": "itch-shop",           "url": "https://hskcard.itch.io/",                              "expect": 200, "enabled": true },
+
+    { "id": "gr-deck108",          "url": "https://gumroad.com/l/dympqa",   "expect": 200, "enabled": true },
+    { "id": "gr-bundle246",        "url": "https://gumroad.com/l/dawel",    "expect": 200, "enabled": true },
+    { "id": "gr-basic",            "url": "https://gumroad.com/l/qqkcoh",   "expect": 200, "enabled": true },
+    { "id": "gr-01p-50zi",         "url": "https://gumroad.com/l/pfequt",   "expect": 200, "enabled": true },
+    { "id": "gr-scholar-or-x",     "url": "https://gumroad.com/l/mqgzsjn",  "expect": 200, "enabled": true },
+    { "id": "gr-t1-free",          "url": "https://gumroad.com/l/sitddu",   "expect": 200, "enabled": true },
+    { "id": "gr-t1-guardian",      "url": "https://gumroad.com/l/zsxuaw",   "expect": 200, "enabled": true },
+    { "id": "gr-q1-carseat",       "url": "https://gumroad.com/l/cuxfw",    "expect": 200, "enabled": true },
+    { "id": "gr-radicalposter",    "url": "https://gumroad.com/l/wuwgg",    "expect": 200, "enabled": true },
+    { "id": "gr-g3-annual",        "url": "https://gumroad.com/l/hjxcan",   "expect": 200, "enabled": true },
+    { "id": "gr-charity-colorcard","url": "https://gumroad.com/l/sxtna",    "expect": 200, "enabled": true },
+    { "id": "gr-charity-tracing",  "url": "https://gumroad.com/l/okvcs",    "expect": 200, "enabled": true },
+    { "id": "gr-freebait-a",       "url": "https://gumroad.com/l/oahsss",   "expect": 200, "enabled": true },
+    { "id": "gr-freebait-b",       "url": "https://gumroad.com/l/fapsiy",   "expect": 200, "enabled": true },
+    { "id": "gr-old8-x",           "url": "https://gumroad.com/l/wquxwg",   "expect": 200, "enabled": true },
+
+    { "id": "itch-annual",         "url": "https://hskcard.itch.io/annual-colors-2024-2027",       "expect": 200, "enabled": true },
+    { "id": "itch-carseat",        "url": "https://hskcard.itch.io/car-seat-quickcard",            "expect": 200, "enabled": true },
+    { "id": "itch-colorcard",      "url": "https://hskcard.itch.io/chinese-colour-name-cards",     "expect": 200, "enabled": true },
+    { "id": "itch-combo-s1",       "url": "https://hskcard.itch.io/combo-s1",                      "expect": 200, "enabled": true },
+    { "id": "itch-t1-guardian",    "url": "https://hskcard.itch.io/first-aid-toolbox-guardian",    "expect": 200, "enabled": true },
+    { "id": "itch-t1-free",        "url": "https://hskcard.itch.io/first-aid-toolbox-windows",     "expect": 200, "enabled": true },
+    { "id": "itch-glyph-pack",     "url": "https://hskcard.itch.io/glyph-pack",                    "expect": 200, "enabled": true },
+    { "id": "itch-deck108",        "url": "https://hskcard.itch.io/hanzi-deck108",                 "expect": 200, "enabled": true },
+    { "id": "itch-bundle246",      "url": "https://hskcard.itch.io/hanzi-bundle246",               "expect": 200, "enabled": true },
+    { "id": "itch-origin-report",  "url": "https://hskcard.itch.io/hanzi-origin-report",           "expect": 200, "enabled": true },
+    { "id": "itch-tracing",        "url": "https://hskcard.itch.io/hanzi-tracing-sheets",          "expect": 200, "enabled": true },
+    { "id": "itch-mini-free",      "url": "https://hskcard.itch.io/ink-symbols-mini",              "expect": 200, "enabled": true },
+    { "id": "itch-radical-poster", "url": "https://hskcard.itch.io/radical-poster",                "expect": 200, "enabled": true }
+  ]
+}
