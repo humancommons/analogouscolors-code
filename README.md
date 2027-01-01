@@ -1,5 +1,7 @@
 # analogouscolors.com — site code (public README draft v1)
 
+![official build](badges/official-build.svg) ![source available](badges/source-available.svg)
+
 > 状态：v1 转正（C32 · 01-01）。
 > 边界一句：**content & data live in a private repo** — 本仓＝站点代码与工具面；
 > 色名库/数据集/内容层与其同步管线不在本仓。
