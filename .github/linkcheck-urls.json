@@ -23,6 +23,7 @@
     { "id": "gr-freebait-a",       "url": "https://gumroad.com/l/oahsss",   "expect": 200, "enabled": true },
     { "id": "gr-freebait-b",       "url": "https://gumroad.com/l/fapsiy",   "expect": 200, "enabled": true },
     { "id": "gr-old8-x",           "url": "https://gumroad.com/l/wquxwg",   "expect": 200, "enabled": true },
+    { "id": "gr-asksymbol-sample", "url": "https://gumroad.com/l/asksymbol-report-free-sample", "expect": 200, "enabled": true },
 
     { "id": "itch-annual",         "url": "https://hskcard.itch.io/annual-colors-2024-2027",       "expect": 200, "enabled": true },
     { "id": "itch-carseat",        "url": "https://hskcard.itch.io/car-seat-quickcard",            "expect": 200, "enabled": true },
