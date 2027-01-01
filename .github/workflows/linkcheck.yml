@@ -1,0 +1,64 @@
+name: linkcheck (货架 30 位探活 · 主班 GitHub 面)
+# C47 · 开源仓跑＝公共 runner 不计分钟（C30-前置 §①实测注）。
+# 制式两坑：①60 天无活动 schedule 自动禁用 → results 回写＋逢 1/15 号保活空提交兜底；
+#           ②GITHUB_TOKEN 权限最小化声明见 permissions（write 仅覆盖 results/ 回写这一用途）。
+on:
+  schedule:
+    - cron: "7 * * * *"   # 每小时第 7 分（UTC，避开整点拥堵；延迟 5-30min 属免费层已知特性）
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # 只读面对本 job 不够用：唯一写面＝results/linkcheck-latest.json 回写（防禁用保活）；无其他写用途
+
+jobs:
+  linkcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+
+      - name: probe 30 shelf urls (curl -L, non-200 = fail; Gumroad /l/ 301→200 实测需跟跳转)
+        run: |
+          set -euo pipefail
+          : > /tmp/codes.tsv
+          jq -r '.urls[] | select(.enabled==true) | [.id,.url,(.expect|tostring)] | @tsv' .github/linkcheck-urls.json \
+          | while IFS=$'\t' read -r id url expect; do
+              code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 25 "$url" || echo "000")
+              if [ "$code" != "$expect" ]; then
+                sleep 3
+                code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 25 "$url" || echo "000")  # 二次复测防抖
+              fi
+              printf '%s\t%s\n' "$id" "$code" >> /tmp/codes.tsv
+            done
+          mkdir -p results
+          jq -Rn '[inputs | split("\t") | {id:.[0], code:(.[1]|tonumber)}]' /tmp/codes.tsv > /tmp/checks.json
+          fail=$(jq '[.[] | select(.code!=200)] | length' /tmp/checks.json)
+          jq -n --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson fail "$fail" \
+                --slurpfile checks /tmp/checks.json \
+                '{ts:$ts, fail_count:$fail, checks:$checks[0]}' > results/linkcheck-latest.json
+          echo "fail=$fail" | tee "$GITHUB_STEP_SUMMARY"
+
+      - name: write-back results (keepalive) + weekly-ish empty commit (55d auto-disable guard)
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          day=$(date -u +%d)
+          if ! git diff --quiet results/linkcheck-latest.json; then
+            git add results/linkcheck-latest.json
+            git commit -m "linkcheck: state write-back $(date -u +%F\ %H:%M)Z [skip ci]"
+            git push
+          elif [ "$day" = "01" ] || [ "$day" = "15" ]; then
+            git commit --allow-empty -m "linkcheck: keepalive $(date -u +%F) [skip ci]"
+            git push
+          fi
+
+      - name: alert channel (RESERVED — 不激活)
+        # 告警收件位＝uptime@analogouscolors.com（CF Routing 就绪后接实邮；现仅预留通道位）。
+        # 接实步骤（候令启用）：若 fail>0 且 secrets.LINKCHECK_WEBHOOK 非空 → POST {text: failed}
+        run: |
+          echo "alert wiring reserved; no real alert will fire in C47 staged state"
+          if [ -n "${{ secrets.LINKCHECK_WEBHOOK }}" ]; then
+            echo "webhook configured but ENABLED=false (候复秤令)"
+          fi
