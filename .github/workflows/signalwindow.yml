@@ -1,0 +1,52 @@
+name: signalwindow (公益三页＋glyph＋dev.to 待发状况 · 中班信号窗)
+# C47 · 每日一次；结果入 artifact（90 天日志/90 天 artifact 默认制），不回写仓＝本件 permissions 纯只读。
+# 班次依据＝C30-前置 §④中班；开源仓跑＝零分钟账。旁班（cron-job.org）互探与 UR 主班不属本件。
+on:
+  schedule:
+    - cron: "23 2 * * *"   # 每日 02:23 UTC（北京 10:23＝日间首窗，失败当天可见）
+  workflow_dispatch: {}
+
+permissions:
+  contents: read   # 只读面够用声明：本 job 仅读仓内 json＋抓公开页＋传 artifact，无任何写
+
+jobs:
+  signalwindow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+
+      - name: probe signal set
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          : > out/rows.tsv
+          # ①公益三页（GR＋itch 双脸六链，取 .github/linkcheck-urls.json 的 charity/free 位）
+          jq -r '.urls[] | select(.id|test("charity|t1-free")) | [.id,.url,"200"] | @tsv' .github/linkcheck-urls.json \
+          | while IFS=$'\t' read -r id url expect; do
+              code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 25 "$url" || echo "000")
+              printf '%s\t%s\t%s\n' "$id" "$code" "charity" >> out/rows.tsv
+            done
+          # ②glyph-evolution（itch glyph-pack＝公开位；站点演化页 live 探）
+          for u in "https://hskcard.itch.io/glyph-pack" "https://glyph-evolution.analogouscolors.com" "https://analogouscolors.com"; do
+            code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 25 "$u" || echo "000")
+            printf '%s\t%s\t%s\n' "$u" "$code" "glyph/site" >> out/rows.tsv
+          done
+          # ③dev.to 待发三链：URL 未生（注册号/发布候令）→ 状态文件如实记 pending，不生 URL 假探
+          for i in 1 2 3; do
+            printf 'devto-draft-%s\t000\tpending-unpublished\n' "$i" >> out/rows.tsv
+          done
+          awk -F'\t' '{printf "{\"target\":\"%s\",\"code\":\"%s\",\"group\":\"%s\"},\n",$1,$2,$3}' out/rows.tsv \
+            | sed 's/,$//' | (echo "["; cat; echo "]") > out/signals.json
+          jq -n --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --slurpfile s out/signals.json \
+            '{ts:$ts, signals:$s[0]}' > out/signalwindow.json
+          cat out/signalwindow.json
+
+      - name: upload artifact (留存面，告警不激活)
+        uses: actions/upload-artifact@v4
+        with:
+          name: signalwindow-${{ github.run_number }}
+          path: out/signalwindow.json
+          retention-days: 90
+      # 告警收件位＝actions@analogouscolors.com（GitHub 默认失败邮件已含此面；CF Routing 就绪再接实邮）
