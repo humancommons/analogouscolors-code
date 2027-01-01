@@ -5,6 +5,7 @@
   "urls": [
     { "id": "site-home",           "url": "https://analogouscolors.com/",                          "expect": 200, "enabled": true },
     { "id": "itch-shop",           "url": "https://hskcard.itch.io/",                              "expect": 200, "enabled": true },
+    { "id": "gr-profile",         "url": "https://gumroad.com/5128965869349", "expect": 200, "enabled": true },
 
     { "id": "gr-deck108",          "url": "https://gumroad.com/l/dympqa",   "expect": 200, "enabled": true },
     { "id": "gr-bundle246",        "url": "https://gumroad.com/l/dawel",    "expect": 200, "enabled": true },
