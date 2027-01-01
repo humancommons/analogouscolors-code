@@ -35,5 +35,6 @@
     { "id": "itch-tracing",        "url": "https://hskcard.itch.io/hanzi-tracing-sheets",          "expect": 200, "enabled": true },
     { "id": "itch-mini-free",      "url": "https://hskcard.itch.io/ink-symbols-mini",              "expect": 200, "enabled": true },
     { "id": "itch-radical-poster", "url": "https://hskcard.itch.io/radical-poster",                "expect": 200, "enabled": true }
-  ]
+  ,
+    "https://gumroad.com/l/ijmpkk"]
 }
