@@ -37,6 +37,8 @@
     { "id": "itch-origin-report",  "url": "https://hskcard.itch.io/hanzi-origin-report",           "expect": 200, "enabled": true },
     { "id": "itch-tracing",        "url": "https://hskcard.itch.io/hanzi-tracing-sheets",          "expect": 200, "enabled": true },
     { "id": "itch-mini-free",      "url": "https://hskcard.itch.io/ink-symbols-mini",              "expect": 200, "enabled": true },
-    { "id": "itch-radical-poster", "url": "https://hskcard.itch.io/radical-poster",                "expect": 200, "enabled": true }
+    { "id": "itch-radical-poster", "url": "https://hskcard.itch.io/radical-poster",                "expect": 200, "enabled": true },
+    { "id": "itch-aqua27",           "url": "https://hskcard.itch.io/aqua27-colour-calendar",         "expect": 200, "enabled": true },
+    { "id": "itch-radical-family",   "url": "https://hskcard.itch.io/radical-family-cards",            "expect": 200, "enabled": true }
   ]
 }
