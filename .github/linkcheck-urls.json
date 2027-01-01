@@ -14,6 +14,7 @@
     { "id": "gr-t1-free",          "url": "https://gumroad.com/l/sitddu",   "expect": 200, "enabled": true },
     { "id": "gr-t1-guardian",      "url": "https://gumroad.com/l/zsxuaw",   "expect": 200, "enabled": true },
     { "id": "gr-q1-carseat",       "url": "https://gumroad.com/l/cuxfw",    "expect": 200, "enabled": true },
+    { "id": "gr-glyph2-pack",      "url": "https://gumroad.com/l/ijmpkk",   "expect": 200, "enabled": true },
     { "id": "gr-radicalposter",    "url": "https://gumroad.com/l/wuwgg",    "expect": 200, "enabled": true },
     { "id": "gr-g3-annual",        "url": "https://gumroad.com/l/hjxcan",   "expect": 200, "enabled": true },
     { "id": "gr-charity-colorcard","url": "https://gumroad.com/l/sxtna",    "expect": 200, "enabled": true },
@@ -29,12 +30,12 @@
     { "id": "itch-t1-guardian",    "url": "https://hskcard.itch.io/first-aid-toolbox-guardian",    "expect": 200, "enabled": true },
     { "id": "itch-t1-free",        "url": "https://hskcard.itch.io/first-aid-toolbox-windows",     "expect": 200, "enabled": true },
     { "id": "itch-glyph-pack",     "url": "https://hskcard.itch.io/glyph-pack",                    "expect": 200, "enabled": true },
+    { "id": "itch-glyph2-pack",    "url": "https://hskcard.itch.io/glyph-evolution-pack",          "expect": 200, "enabled": true },
     { "id": "itch-deck108",        "url": "https://hskcard.itch.io/hanzi-deck108",                 "expect": 200, "enabled": true },
     { "id": "itch-bundle246",      "url": "https://hskcard.itch.io/hanzi-bundle246",               "expect": 200, "enabled": true },
     { "id": "itch-origin-report",  "url": "https://hskcard.itch.io/hanzi-origin-report",           "expect": 200, "enabled": true },
     { "id": "itch-tracing",        "url": "https://hskcard.itch.io/hanzi-tracing-sheets",          "expect": 200, "enabled": true },
     { "id": "itch-mini-free",      "url": "https://hskcard.itch.io/ink-symbols-mini",              "expect": 200, "enabled": true },
     { "id": "itch-radical-poster", "url": "https://hskcard.itch.io/radical-poster",                "expect": 200, "enabled": true }
-  ,
-    "https://gumroad.com/l/ijmpkk"]
+  ]
 }
